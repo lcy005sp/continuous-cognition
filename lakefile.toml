@@ -1,0 +1,6 @@
+name = "continuous_cognition"
+version = "0.1.0"
+defaultTargets = ["Cognition"]
+
+[[lean_lib]]
+name = "Cognition"

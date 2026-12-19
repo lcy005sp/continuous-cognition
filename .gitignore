@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+*.sav
+*.zsav
+.venv/
+.DS_Store
+~$*
+.lake/
+*.olean
+*.ilean
+*.docx
+*.zip
+.env
+.env.*
+*.log
