@@ -7,3 +7,4 @@ import Cognition.Insight
 import Cognition.Detection
 import Cognition.Revision
 import Cognition.Injection
+import Cognition.Peripheral
