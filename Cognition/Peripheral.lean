@@ -6,6 +6,134 @@ import Cognition.Continuity
 namespace Cognition.Peripheral
 open Cognition.Continuity
 
+-- Simultaneous capacity and the accumulated chain are distinct. This
+-- fragment starts after retrieval, with a queue of available pieces.
+def staged (s : View) (ps : List Piece) : View :=
+  {s with working := [], pool := ps}
+
+def nextLink (s : View) (a : Idea) (p : Piece) : View :=
+  {s with net := judged (fresh a p.content) .pass :: s.net}
+
+-- These guards concern just the proposed sequence. They do not assert
+-- that every sequence will pass local checks or solve a real task.
+def enabled (r : Policy) (s : View) (a : Idea) : List Piece → Prop
+  | [] => True
+  | p :: ps =>
+    let picked := {s with pool := ps, working := [p]}
+    let attached := {staged s ps with net := fresh a p.content :: s.net}
+    r.select (staged s (p :: ps)) [p] ∧ r.check picked p .keep ∧
+    r.attach picked p a ∧ r.judge attached (fresh a p.content) .pass ∧
+    enabled r (nextLink s a p) p.content ps
+
+theorem serial_extension (r : Policy) (width : r.width = 1)
+    (initial s : View) (a : Idea) (ps : List Piece)
+    (prior : History r initial (staged s ps)) (ok : enabled r s a ps) :
+    ∃ t, History r initial t ∧ t.working = [] ∧ t.pool = [] ∧
+      t.net.length = s.net.length + ps.length := by
+  induction ps generalizing s a with
+  | nil => exact ⟨staged s [], prior, rfl, rfl, rfl⟩
+  | cons p ps ih =>
+    obtain ⟨sel, check, attach, judge, rest⟩ := ok
+    let picked := {s with pool := ps, working := [p]}
+    let attached := {staged s ps with net := fresh a p.content :: s.net}
+    have h1 : Change r (staged s (p :: ps)) picked :=
+      .take _ [p] ps (List.Perm.refl _) (by simp) sel (by simp [staged, width])
+    have h2 : Change r picked attached :=
+      .attach _ p [] .keep p a (List.Perm.refl _) check .kept attach
+    have h3 : Change r attached (staged (nextLink s a p) ps) :=
+      .assess _ [] (fresh a p.content) s.net .pass rfl judge
+    obtain ⟨t, run, free, empty, size⟩ :=
+      ih (nextLink s a p) p.content (.more (.more (.more prior h1) h2) h3) rest
+    refine ⟨t, run, free, empty, ?_⟩
+    simp only [nextLink, List.length_cons] at size ⊢
+    omega
+
+-- A deferred candidate can be useful only after a later revision. Take
+-- the newest k records. The earlier candidate has no duplicate or other
+-- route back in this retention experiment.
+theorem retention_threshold (p : Piece) (newer : List Piece)
+    (unique : p ∉ newer) (k : Nat) :
+    p ∈ (newer ++ [p]).take k ↔ newer.length < k := by
+  induction newer generalizing k with
+  | nil => cases k <;> simp
+  | cons a xs ih =>
+    have ne : p ≠ a := fun h => unique (by simp [h])
+    have absent : p ∉ xs := fun h => unique (List.mem_cons_of_mem _ h)
+    cases k with
+    | zero => simp
+    | succ k => simp [ne, ih absent k]
+
+-- A restricted search problem. The next proposal can depend on all past
+-- misses. A success terminates the search. The proposal can encode an
+-- entire finite combination, including a final answer. Randomness is fixed.
+abbrev Search := List Nat → Nat
+
+def tested (choose : Search) (hit : Nat → Bool) (past : List Nat) : Nat → List Nat
+  | 0 => []
+  | n + 1 =>
+    let a := choose past
+    if hit a then [a] else a :: tested choose hit (a :: past) n
+
+def negative (choose : Search) (past : List Nat) (n : Nat) :=
+  tested choose (fun _ => false) past n
+
+-- Prior to a hit every response is identical. The run succeeds exactly
+-- for targets on the all-negative path, even for adaptive choice.
+theorem hit_iff_covered (choose : Search) (past : List Nat) (n x : Nat) :
+    x ∈ tested choose (fun a => decide (a = x)) past n ↔
+    x ∈ negative choose past n := by
+  unfold negative
+  induction n generalizing past with
+  | zero => simp [tested]
+  | succ n ih =>
+    by_cases h : choose past = x
+    · simp [tested, h]
+    · simp [tested, h, ih]
+
+def upper : List Nat → Nat
+  | [] => 0
+  | a :: xs => a + 1 + upper xs
+
+theorem below_upper (x : Nat) (xs : List Nat) (h : x ∈ xs) : x < upper xs := by
+  induction xs with
+  | nil => cases h
+  | cons a tail ih =>
+    simp only [upper]
+    rcases List.mem_cons.mp h with rfl | e
+    · omega
+    · have := ih e
+      omega
+
+-- For every finite allocation there exists a missed target. The target
+-- may depend on the allocation. This does not exhibit an unsolvable task.
+theorem no_uniform_finite_guarantee (choose : Search) (n : Nat) :
+    ∃ x, x ∉ tested choose (fun a => decide (a = x)) [] n := by
+  let x := upper (negative choose [] n)
+  refine ⟨x, ?_⟩
+  rw [hit_iff_covered]
+  intro h
+  exact Nat.lt_irrefl x (below_upper x _ h)
+
+-- An excluded distinction cannot be recovered just by pooling attempts
+-- that all lack it. New coverage is counted after screening, not at emission.
+theorem pooled_coverage (trials : List (List Nat)) (x : Nat) :
+    x ∈ trials.join ↔ ∃ run ∈ trials, x ∈ run := by
+  induction trials with
+  | nil => simp
+  | cons a tail ih => simp [List.join, ih]
+
+-- Individual sources may each fail the conjunction while a downstream
+-- user can access both inputs. Accessibility alone does not implement the
+-- operation that combines them.
+def together (a b : Nat) (xs : List Nat) : Prop := a ∈ xs ∧ b ∈ xs
+
+theorem complementary_sources (a b : Nat) (xs ys : List Nat)
+    (ax : a ∈ xs) (bx : b ∉ xs) (ay : a ∉ ys) (byy : b ∈ ys) :
+    ¬ together a b xs ∧ ¬ together a b ys ∧ together a b (xs ++ ys) := by
+  refine ⟨fun h => bx h.2, fun h => ay h.1, ?_, ?_⟩
+  · simp [ax]
+  · simp [byy]
+
 -- The producer takes only its own state. Fix the external input and randomness
 -- in that state. Dispatch time and requested prefix length can still vary.
 def supply {S : Type} (step : S → Piece × S) (s : S) : Nat → List Piece
