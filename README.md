@@ -6,13 +6,14 @@
 
 本系列把上述观察及其完整前后关系写成同一个构造。研究者可以检查其中任何一条连接，修改假设，重新推导，也可以提交能将不同解释分开的观测。
 
-**从[先导稿《人类思维的连续运转模型》](Articles/Continuity.md)开始阅读。** 它把局部整理、持续取材、试接和重新追问放在同一段经过中。旧稿的编号及其证明依赖保持不变。
+**从[先导稿《人类思维的连续运转模型》](Articles/Continuity.md)开始阅读。** 它把局部整理、持续取材、试接和重新追问放在同一段经过中。[增补稿 00A](Articles/Formation.md)继续追溯可供调用的整体知识怎样形成。有关小模型的部分对照已有研究，训练效率仍为待检验的猜想。
 
 ## 阅读和验证次序
 
 |顺序|工作论文|对应的 Lean 4 文件|可检查的内容|
 |---|---|---|---|
 |00|[人类思维的连续运转模型](Articles/Continuity.md)|[Continuity](Cognition/Continuity.lean)|占位先于判断、两个新连接分别待判、交错取用及发现问题后仍可受阻|
+|00A|[分散的因果知识怎样形成可反复使用的整体](Articles/Formation.md)|[Formation](Cognition/Formation.lean)|选择与复用、单处贯通的组合效应、延迟泛化猜想和总计算量的条件|
 |01|[人类思维的连续运转结构（初版）](Articles/Foundation.md)|[Foundation](Cognition/Foundation.lean)|记忆、简化、接合、校验、外围试接及察觉的关系|
 |02|[已有理论各自解释了什么](Articles/Correspondence.md)|[Correspondence](Cognition/Correspondence.lean)|同一个状态经不同记录方式保留或丢失的区别|
 |03|[流畅感、僵局和灵感的连续性](Articles/Unity.md)|[Unity](Cognition/Unity.lean)|保留占位符、选择容量、先试接后察觉的条件|
