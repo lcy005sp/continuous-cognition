@@ -1,3 +1,4 @@
+import Cognition.Continuity
 import Cognition.Localization
 import Cognition.Validation
 import Cognition.Impasse
