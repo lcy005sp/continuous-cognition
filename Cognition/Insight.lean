@@ -1,6 +1,7 @@
 import Cognition.Unity
 
-/- Aggregated counts derived from Danek & Wiley, PsychArchives 2017.
+/- 原型与构想由落辰焉提出，形式化由 AI 完成。
+   Aggregated counts derived from Danek & Wiley, PsychArchives 2017.
    https://doi.org/10.23668/psycharchives.2359  CC BY-SA 4.0
    AI grouped scores by cutoff and item inclusion. -/
 namespace Cognition.Insight

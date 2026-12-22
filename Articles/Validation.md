@@ -1,6 +1,6 @@
 # 语义错觉的减少不能识别前提校验的成功
 
-原型提出者。AI 依据提出者的观察完成理论推演、原表核对和[Lean 形式化](../Cognition/Validation.lean)。
+**落辰焉**　｜　AI 依据作者的观察完成理论推演、原表核对和[Lean 形式化](../Cognition/Validation.lean)。
 
 ## 摘要
 

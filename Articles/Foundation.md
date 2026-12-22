@@ -1,8 +1,8 @@
 # 人类思维的连续运转结构
 
-原型提出者
+**落辰焉**
 
-原型提出者提供第一人称观察及其更正。下文由 AI 按原始记录整理。[Lean 形式描述](../Cognition/Foundation.lean)
+落辰焉提供第一人称观察及其更正。下文由 AI 按原始记录整理。[Lean 形式描述](../Cognition/Foundation.lean)
 
 ## 摘要
 

@@ -1,6 +1,7 @@
 import Cognition.Unity
 
-/- AI arithmetic on published counts. Rates are compared by cross multiplication.
+/- 原型与构想由落辰焉提出，形式化由 AI 完成。
+   AI arithmetic on published counts. Rates are compared by cross multiplication.
    Nothing here equates a retrospective category with the latent State.stuck. -/
 namespace Cognition.Impasse
 

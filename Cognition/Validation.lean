@@ -1,6 +1,7 @@
 import Cognition.Unity
 
-/- AI formalization. Units are hundredths of one response in a published mean.
+/- 原型与构想由落辰焉提出，形式化由 AI 完成。
+   AI formalization. Units are hundredths of one response in a published mean.
    Four inputs rounded to nearest .01 imply at most .02 total error. -/
 namespace Cognition.Validation
 

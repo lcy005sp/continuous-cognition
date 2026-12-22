@@ -1,6 +1,6 @@
 import Cognition.Peripheral
 
-/- 00B. The originator distinguishes stable positions from changing contents.
+/- 00B. 落辰焉 distinguishes stable positions from changing contents.
    AI supplied this record of paths and the deductions below. We use the
    original transitions unchanged, including their state-dependent guards. -/
 namespace Cognition.Positions

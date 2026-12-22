@@ -1,6 +1,6 @@
 # “高顿悟感的解释多数错误”取决于题目的纳入规则
 
-原型提出者。AI 对已公开的第三方研究进行复算与形式化。[Lean](../Cognition/Insight.lean)
+**落辰焉**　｜　AI 对已公开的第三方研究进行复算与形式化。[Lean](../Cognition/Insight.lean)
 
 ## 摘要
 

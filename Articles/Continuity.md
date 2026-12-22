@@ -1,6 +1,6 @@
 # 人类思维的连续运转模型
 
-**原型提出者**　｜　从记忆的分散表征到问题的形成　｜　先导工作稿　｜　[Lean 4 形式描述及推论](../Cognition/Continuity.lean)
+**落辰焉**　｜　从记忆的分散表征到问题的形成　｜　先导工作稿　｜　[Lean 4 形式描述及推论](../Cognition/Continuity.lean)
 
 知识起初分散在取得和使用它的经历之中。一段记忆可以牵涉多项知识，同一项知识也可以经由不同的记忆取得。某项知识随一段经历重新活跃时，经历中其余内容未必同它一起显现。因而，要说明一项知识在一次思考中起了什么作用，须从它尚未被选作推理依据时开始，一直跟到它改变了哪些后续活动为止。
 
@@ -44,6 +44,6 @@
 
 ---
 
-原型提出者提供第一人称观察及修订。AI 完成学术整理、记号选择、条件推演与机器核验。本文提出一种待独立检验的心理过程模型。关系的普遍占位及其相对于判断的先后属于原型主张。展开计数、同次复用的可能后果以及终末报告不能唯一还原过程属于推论。早期记录见[初版](Foundation.md)。已有研究分别讨论过[可察觉的空缺](https://psychclassics.yorku.ca/James/Principles/prin9.htm)、[因果机制的占位表征](https://ahnthinkinglab.yale.edu/sites/default/files/files/Johnson%20%26%20Ahn%20.pdf#page=17)及[认知循环的重叠](https://ccrg.cs.memphis.edu/assets/papers/2013/franklin-ieee-tamd11.pdf)。本文不主张已确立历史优先权。
+落辰焉提供第一人称观察及修订。AI 完成学术整理、记号选择、条件推演与机器核验。本文提出一种待独立检验的心理过程模型。关系的普遍占位及其相对于判断的先后属于原型主张。展开计数、同次复用的可能后果以及终末报告不能唯一还原过程属于推论。早期记录见[初版](Foundation.md)。已有研究分别讨论过[可察觉的空缺](https://psychclassics.yorku.ca/James/Principles/prin9.htm)、[因果机制的占位表征](https://ahnthinkinglab.yale.edu/sites/default/files/files/Johnson%20%26%20Ahn%20.pdf#page=17)及[认知循环的重叠](https://ccrg.cs.memphis.edu/assets/papers/2013/franklin-ieee-tamd11.pdf)。本文不主张已确立历史优先权。
 
 [形式描述](../Cognition/Continuity.lean)用同一过程在不同观察时刻的有限记录表示上述关系。连接的列举次序不规定实际加工的顺序。激活强弱怎样变化、局部判断如何计算、哪个组合足以作答均保留为待定条件。形式描述对同时发生的活动只检查可交错记录的部分，允许不同顺序得到同一记录的前提是其间各自的条件仍然成立。它不估计生理时间、资源消耗或人群发生率。

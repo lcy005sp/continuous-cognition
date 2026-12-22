@@ -1,6 +1,6 @@
 # 僵局作为单一解释变量的失效
 
-原型提出者。AI 依据原型完成论证与公开数字复算。[Lean](../Cognition/Impasse.lean)
+**落辰焉**　｜　AI 依据原型完成论证与公开数字复算。[Lean](../Cognition/Impasse.lean)
 
 ## 摘要
 

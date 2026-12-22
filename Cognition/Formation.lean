@@ -1,6 +1,6 @@
 import Cognition.Continuity
 
-/- The originator proposes selective strengthening of relations in use.
+/- 落辰焉 proposes selective strengthening of relations in use.
    AI supplied one conditional reading, not a claim about neural storage.
    Fix a task and its context. An Idea here identifies a state with all
    conditions needed for composition. Arbitrary causal claims need not compose.

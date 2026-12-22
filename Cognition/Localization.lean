@@ -1,6 +1,6 @@
 import Cognition.Unity
 
-/- AI proof about scoring. The originator supplied the distinction between a
+/- AI proof about scoring. 落辰焉 supplied the distinction between a
    recognized problem and a located difficulty. No participant data assumed. -/
 namespace Cognition.Localization
 

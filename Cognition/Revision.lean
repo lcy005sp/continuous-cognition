@@ -1,6 +1,7 @@
 import Cognition.Unity
 
-/- AI formalization of paired outcome counts, independent of the model version.
+/- 原型与构想由落辰焉提出，形式化由 AI 完成。
+   AI formalization of paired outcome counts, independent of the model version.
    Input numbers below are published percentage points in tenths, not counts. -/
 namespace Cognition.Revision
 

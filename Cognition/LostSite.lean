@@ -1,6 +1,6 @@
 import Cognition.Positions
 
-/- 00C. Originator: continuing activation and peripheral fit before notice.
+/- 00C. 落辰焉 described continuing activation and peripheral fit before notice.
    AI: analysis of the existing transition rules. A pending entry is not a
    measurement of continued activation. Exact equality is the old rule. -/
 namespace Cognition.LostSite

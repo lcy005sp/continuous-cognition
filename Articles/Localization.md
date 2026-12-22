@@ -1,6 +1,6 @@
 # 三级计分不能识别解题者是否已定位困难
 
-原型提出者。原始过程描述来自提出者。AI 完成文献核查、证明及写作。[Lean](../Cognition/Localization.lean)
+**落辰焉**　｜　原始过程描述由作者提供。AI 完成文献核查、证明及写作。[Lean](../Cognition/Localization.lean)
 
 ## 摘要
 

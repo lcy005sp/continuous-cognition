@@ -1,6 +1,6 @@
 import Cognition.Foundation
 
-/- The originator provided the account. AI selected these measurement views.
+/- 落辰焉 provided the account. AI selected these measurement views.
    They are partial observations of the same state, not implementations of
    the cited theories. -/
 namespace Cognition.Views

@@ -1,6 +1,6 @@
 # 从分散记忆到隐性试接，已有理论各自解释了什么
 
-原型提出者。第一人称原型来自提出者，文献选择、理论比较与形式化由 AI 完成。[构造](Foundation.md)　[同名 Lean](../Cognition/Correspondence.lean)
+**落辰焉**　｜　原型来自第一人称观察，文献选择、理论比较与形式化由 AI 完成。[构造](Foundation.md)　[同名 Lean](../Cognition/Correspondence.lean)
 
 ## 摘要
 

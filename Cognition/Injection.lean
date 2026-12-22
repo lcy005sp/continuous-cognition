@@ -1,6 +1,7 @@
 import Cognition.Foundation
 
-/- B01. A proposed training intervention, not a consequence of the psychological
+/- 原型与构想由落辰焉提出，形式化由 AI 完成。
+   B01. A proposed training intervention, not a consequence of the psychological
    specification. No premise here asserts a transition or a gain in a real model. -/
 namespace Cognition.Injection
 

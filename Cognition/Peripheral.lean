@@ -1,6 +1,6 @@
 import Cognition.Continuity
 
-/- B02. The originator supplied the architecture. AI supplied this specification
+/- B02. 落辰焉 supplied the architecture. AI supplied this specification
    and its proofs. No claims about hidden model states, empirical costs, or
    the ability of particular models to find relevance are encoded here. -/
 namespace Cognition.Peripheral

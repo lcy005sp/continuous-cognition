@@ -1,6 +1,6 @@
 # 同一条思路如何产生流畅感、僵局和灵感
 
-原型提出者。AI 完成条件推演与[同名 Lean 文件](../Cognition/Unity.lean)。本文只使用[基石篇](Foundation.md)所述过程。下文的条件句是模型内的推论。
+**落辰焉**　｜　AI 完成条件推演与[同名 Lean 文件](../Cognition/Unity.lean)。本文只使用[基石篇](Foundation.md)所述过程。下文的条件句是模型内的推论。
 
 ## 一处被放过的关系
 

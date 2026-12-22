@@ -1,6 +1,6 @@
 import Cognition.Foundation
 
-/- Originator: first-person process description. AI: formal encoding.
+/- 落辰焉 supplied the first-person account. AI formalized it.
    A record is a cut through one ongoing activity. The list of connections
    enumerates a finite fragment, not a temporal order or an anatomical map.
    Auxiliary identifiers, resource bounds, and readout rules are conventions. -/

@@ -1,6 +1,6 @@
 import Cognition.Correspondence
 
-/- AI derivations conditional on the originator's process description. -/
+/- AI derivations conditional on 落辰焉's process description. -/
 namespace Cognition.Unity
 open Cognition
 

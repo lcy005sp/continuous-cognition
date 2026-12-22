@@ -1,6 +1,6 @@
 import Cognition.Continuity
 
-/- Original observation by the originator. Analysis and formalization by AI.
+/- Original observation by 落辰焉. Analysis and formalization by AI.
    Staub, McMurray & Wickett (2024), OSF skw52. Only aggregate inputs.
    These computations do not verify extraction or infer a latent process. -/
 namespace Cognition.Detection

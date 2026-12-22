@@ -1,6 +1,6 @@
 # 人类思维的连续运转结构
 
-**原型提出者**
+**落辰焉**
 
 我观察到，思考者可以在没有察觉一处未知的情况下，先行判定它不需要回答。后来使这处未知第一次成为明确问题的联系，可以在本人察觉它以前就已经参与试接。我据此提出一项直接的异议。凡是把首次报告的问题位置当成困难开始发生的位置、把初次报告灵感的时刻当成新联系开始起作用的时刻，研究者都需要另行证明这两种时刻重合。只记录终点的实验无法替这一推断提供根据。
 
@@ -36,10 +36,13 @@
 |---|---|---|---|
 |B01|[在高质量回答形成期间引入异系统问题能否改变后续学习能力](Articles/Injection.md)|[Injection](Cognition/Injection.lean)|低质量问题起点、独立生成回答的首次达标、交叉比较与迁移检验|
 |B02|[既有思路无法给出答案时，人工智能怎样扩大可解问题的范围](Articles/Peripheral.md)|[Peripheral](Cognition/Peripheral.lean)|两类问题的转化、有限搜索的保证范围、材料保留期限与外围检索|
+|B03|[基于广域知识激活、显式思维空间与异题反馈的人工智能推理架构](Articles/Workspace.md)|[Workspace](Cognition/Workspace.lean)|异题引入新候选的条件、重复筛选的影响、已放行连接的重审|
 
 B01 提出一项待检验的训练干预。先让模型自行回答质量较低的问题，待回答开始达到高质量时，保留原有训练并引入另一套系统的高质量问题。论文区分自发比较与额外奖励比较产生的效果，尚无该方案的训练结果。
 
 B02 从当时能够直接推出和沿既有思路无法推出的两类问题出发。主进程保留可修改的显式推理链，外围代理不接收主任务指令，只向小判别器提供材料。主要研究增加取材、保留和重判的投入后，哪些原先无法同时取得的依据能够共同参与一次突破。总消耗下降是另一项可独立检验的预测。
+
+B03 把知识激活、候选试接和显式结构修改放在同一个连续过程中。即使系统尚未定位到缺失条件，异题进程提供的材料也可以促使它重审已放行的连接。在固定材料、分数和阈值的条件下，再用主问题的原始阈值筛选一次会排除异题带来的全部新增候选。配套证明区分了引起重审与接纳前提。
 
 ## 怎样检验统一解释
 
@@ -49,7 +52,7 @@ B02 从当时能够直接推出和沿既有思路无法推出的两类问题出�
 
 心理学解释能区分候选机制以后，再提出脑科学测量。应在同一条关系上对齐再激活、首次局部适配、首次能够报告、首次定位和后续修订，保留始终没有显性追问的成功试次。若两种解释预期的先后不同，先确定测量能否分辨这一时间差。涉及人的测量由具备条件的研究团队实施。
 
-取得有区分力的证据后，再抽取算法约束。研究议题包括学习时如何保留与改写关系、长程一致性、难题与早期错误的回查、持续对话中意图与纠正的保留，以及权重冻结时的成长。比较时分别控制上下文、持久外部记忆、检索权限和权重变化。08、B01 和 B02 属于前期探索，不能作为心理学机制已经得到证实的根据。
+取得有区分力的证据后，再抽取算法约束。研究议题包括学习时如何保留与改写关系、长程一致性、难题与早期错误的回查、持续对话中意图与纠正的保留，以及权重冻结时的成长。比较时分别控制上下文、持久外部记忆、检索权限和权重变化。08、B01、B02 和 B03 属于前期探索，不能作为心理学机制已经得到证实的根据。
 
 ## 形式化范围
 
@@ -65,10 +68,10 @@ B02 从当时能够直接推出和沿既有思路无法推出的两类问题出�
 
 ## 来源与研究责任
 
-原型提出者提供第一人称观察、运转次序、对主精力的更正、B01 的训练构想和 B02 的推理架构构想。开篇立场由 AI 依据该观察转述。其余文献检索、整合、批评、推演、计算、写作、Lean 实现与检查均由 AI（OpenAI Codex）完成。未公开原始口述或个人资料。既有实验及档案归各篇链接所列研究者。本系列是未经同行评议的工作稿，未开展新的人体实验、模型训练或代替受试者的模拟。第三方衍生计数按相应原许可标注。
+落辰焉提供第一人称观察、运转次序、对主精力的更正、B01 的训练构想以及 B02 和 B03 的推理架构构想。开篇立场由 AI 依据该观察转述。其余文献检索、整合、批评、推演、计算、写作、Lean 实现与检查均由 AI（OpenAI Codex）完成。未公开原始口述或个人资料。既有实验及档案归各篇链接所列研究者。本系列是未经同行评议的工作稿，未开展新的人体实验、模型训练或代替受试者的模拟。第三方衍生计数按相应原许可标注。
 
 ## Continuous cognition
 
-The originator supplied a continuous first-person account. AI carried out all subsequent analysis, writing, and formalization. Each Chinese paper is paired with a Lean module. The core specification separates activation, local compatibility, permission to proceed, reportable insight, and recognition of a missing premise. The proofs concern implications of explicit assumptions and published scoring rules. They do not establish the psychological truth of the specification.
+落辰焉 supplied a continuous first-person account. AI carried out all subsequent analysis, writing, and formalization. Each Chinese paper is paired with a Lean module. The core specification separates activation, local compatibility, permission to proceed, reportable insight, and recognition of a missing premise. The proofs concern implications of explicit assumptions and published scoring rules. They do not establish the psychological truth of the specification.
 
 For replication or criticism, identify the relation in the core, the exact observation available in a published task, and the finding that separates this account from its nearest alternative.

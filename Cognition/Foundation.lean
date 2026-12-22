@@ -1,6 +1,6 @@
 import Std
 
-/- The originator supplied the first-person account. AI wrote this relational
+/- 落辰焉 supplied the first-person account. AI wrote this relational
    specification. No data fitting, neural substrate or default retrieval law.
    One Step is an observable distinction in a history, not a clock tick.
    A single evolving line is shared across ordinary and incidental attempts. -/
