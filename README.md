@@ -14,9 +14,9 @@
 
 ## 阅读和验证次序
 
-现行稿共 16 篇。要直接核对一项实验，可读 [07 的魔术解释实验](Articles/Insight.md)与 [07A 的两项眼动研究](Articles/Detection.md)。
+现行稿共 17 篇。要直接核对一项实验，可读 [07 的魔术解释实验](Articles/Insight.md)与 [07A 的两项眼动研究](Articles/Detection.md)。
 
-第 01 篇对照了两种连接规则。另保留[初版手稿](Articles/Foundation.md)和[初版 Lean](Cognition/Foundation.lean)供追溯。初版不另计入 16 篇。
+第 01 篇对照了两种连接规则。另保留[初版手稿](Articles/Foundation.md)和[初版 Lean](Cognition/Foundation.lean)供追溯。初版不另计入 17 篇。
 
 |顺序|工作论文|对应的 Lean 4 文件|可检查的内容|
 |---|---|---|---|
@@ -33,6 +33,7 @@
 |07|[解答被判错，顿悟时接通的关系也错了吗？](Articles/Insight.md)|[Insight](Cognition/Insight.lean)|初次优势如何保留或逆转，1,778 份解释在各条评分线上的正误分布|
 |07A|[漏报以后，眼动还能识别校验吗？](Articles/Detection.md)|[Detection](Cognition/Detection.lean)|两种阅读任务的时间窗、同组记录的均值反转及复核次数的条件上界|
 |08|[复查以后总分下降，能否判定大模型不会纠错？](Articles/Revision.md)|[Revision](Cognition/Revision.lean)|从总分推导改对数的界限，恢复双向转换数还需哪一个计数|
+|09|[从估计车速到声称看见碎玻璃，措辞改变了哪一项判断？](Articles/SourceReport.md)|[SourceReport](Cognition/SourceReport.lean)|事故后果与目击来源的分离、碎玻璃误报的跨档倒置、两张原表能否由同一批人数给出|
 
 ## B 类研究方向
 

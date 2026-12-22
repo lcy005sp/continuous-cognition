@@ -7,6 +7,7 @@ import Cognition.Impasse
 import Cognition.Insight
 import Cognition.Detection
 import Cognition.Revision
+import Cognition.SourceReport
 import Cognition.Injection
 import Cognition.Peripheral
 import Cognition.Positions
