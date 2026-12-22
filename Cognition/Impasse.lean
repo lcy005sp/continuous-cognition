@@ -18,4 +18,17 @@ def gain (afterHint baseline : Int) := afterHint - baseline
 theorem rankings_diverge :
     (34 : Int) > 31 ∧ gain 31 22 > gain 34 37 ∧
     gain 31 22 > gain 12 13 := by decide
+
+theorem gain_order (h₀ h₁ b₀ b₁ : Int) :
+    gain h₁ b₁ > gain h₀ b₀ ↔ b₀ - b₁ > h₀ - h₁ := by
+  unfold gain
+  omega
+
+-- Two rates at or below the benchmark cannot cross it after pooling.
+theorem no_reversal (a b n m c d : Nat)
+    (left : a*d ≤ c*n) (right : b*d ≤ c*m) :
+    (a+b)*d ≤ c*(n+m) := by
+  rw [Nat.add_mul, Nat.mul_add]
+  exact Nat.add_le_add left right
+
 end Cognition.Impasse

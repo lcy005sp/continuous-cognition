@@ -85,4 +85,11 @@ theorem no_instant_notice {r : Rules} {s t : State} (h : Step r s t)
     simp at count
   | work => rfl
   | _ => exact noneYet
+
+-- Equal totals can conceal unequal work on either side of a report.
+theorem equal_duration (a₁ a₂ b₁ b₂ d : Nat)
+    (before : a₂ = a₁ + d) (after : b₁ = b₂ + d) :
+    a₁ + b₁ = a₂ + b₂ := by
+  omega
+
 end Cognition.Unity

@@ -218,4 +218,10 @@ theorem reset_invariance {StateT Event View Query Law : Type}
   | cons x xs ih =>
     rw [List.foldl_cons, ih (step s x), stable]
 
+-- If the two trigger times coincide, swapping them supplies no contrast.
+theorem coincident_times (y : Nat → Nat → Int) (a b t : Nat) :
+    contrast (y a t) (y a t) (y b t) (y b t) = 0 := by
+  unfold contrast
+  omega
+
 end Cognition.Injection

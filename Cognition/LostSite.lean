@@ -220,4 +220,14 @@ theorem timing_diverges (fired room present : Prop)
     ¬ atReceipt fired room present ∧ atDispatch fired room := by
   exact ⟨fun h => lost h.2.2, sent, free⟩
 
+-- Characterize the only possible disagreement between the two cue rules.
+theorem disagreement_iff (fired room present : Prop) :
+    (atDispatch fired room ∧ ¬ atReceipt fired room present) ↔
+      fired ∧ room ∧ ¬ present := by
+  constructor
+  · rintro ⟨⟨f, r⟩, no⟩
+    exact ⟨f, r, fun p => no ⟨f, r, p⟩⟩
+  · rintro ⟨f, r, np⟩
+    exact ⟨⟨f,r⟩, fun h => np h.2.2⟩
+
 end Cognition.LostSite

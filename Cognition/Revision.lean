@@ -53,4 +53,17 @@ theorem site_score_erases_warrant {α : Type} (score : Nat → α) (i : Nat) (w 
     let b : Diagnosis := ⟨i, some w⟩
     score a.position = score b.position ∧ a.warrant ≠ b.warrant := by
   simp
+
+def flips (t : Table) := t.spoiled + t.repaired
+
+theorem recover_directions (t : Table) :
+    2 * t.repaired + initial t = flips t + finalCount t ∧
+    2 * t.spoiled + finalCount t = flips t + initial t := by
+  have h := balance t
+  unfold flips
+  omega
+
+theorem flip_rates :
+    76 + 88 = 164 ∧ 15 + 80 = 95 := by decide
+
 end Cognition.Revision

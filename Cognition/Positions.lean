@@ -341,4 +341,12 @@ theorem pending_without_site {r : Policy} {s t : View} {xs : List View} {b : Att
     exact ih (remains_pending step pending (absent _ (List.mem_cons_self _ _)))
       (fun v hv => absent v (List.mem_cons_of_mem _ hv))
 
+-- Equality holds across paths, without requiring matched order or length.
+theorem fixed_endpoints {r : Policy} {s t : View} {xs ys : List View}
+    (p : Path r s xs t) (q : Path r s ys t) :
+    accumulated waitingGain s xs = accumulated waitingGain s ys := by
+  have hp := fits_from_endpoints p
+  have hq := fits_from_endpoints q
+  omega
+
 end Cognition.Positions

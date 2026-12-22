@@ -412,4 +412,13 @@ theorem no_token_saving_without_displacement (shared added displaced : Totals)
   rw [break_even, noneSaved]
   simp
 
+-- A change in retention alone affects availability in an exact lag interval.
+theorem newly_retained (p : Piece) (newer : List Piece) (unique : p ∉ newer)
+    (k₀ k₁ : Nat) :
+    (p ∉ (newer ++ [p]).take k₀ ∧ p ∈ (newer ++ [p]).take k₁) ↔
+      k₀ ≤ newer.length ∧ newer.length < k₁ := by
+  have h₀ := retention_threshold p newer unique k₀
+  have h₁ := retention_threshold p newer unique k₁
+  exact and_congr (Iff.trans (not_congr h₀) Nat.not_lt) h₁
+
 end Cognition.Peripheral

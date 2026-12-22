@@ -42,4 +42,12 @@ theorem no_statistic {α : Type} (f : Nat × Nat × Nat × Nat → α)
   · omega
   · rw [invariance z u v 0 (Nat.zero_le _), invariance z u v u (Nat.le_refl _)]
 
+-- Two units can have arbitrary location counts. With equal counts of
+-- recalled-but-unsolved items their differences in recall and success agree.
+theorem parallel_counts (u a b i j : Nat) (hi : i ≤ u) (hj : j ≤ u) :
+    (visible 0 u a i).2.2.2 + b = (visible 0 u b j).2.2.2 + a := by
+  rw [invariance _ _ _ _ hi, invariance _ _ _ _ hj]
+  change u + a + b = u + b + a
+  omega
+
 end Cognition.Localization

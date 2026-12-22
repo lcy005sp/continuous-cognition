@@ -41,4 +41,17 @@ theorem robust_sign (e : Int) (he : -20 ≤ e) :
     0 < 10 * gap 958 805 795 893 + e ∧ 0 < 10 * gap 824 749 958 933 + e := by
   rw [third, fourth]
   omega
+
+-- Exact conservation before rounding. O and U are the two residual answers.
+theorem residual_identity (a₀ a₁ c₀ c₁ o₀ o₁ u₀ u₁ : Int)
+    (fixed : a₀+c₀+o₀+u₀ = a₁+c₁+o₁+u₁) :
+    gap a₀ a₁ c₀ c₁ = (o₁-o₀)+(u₁-u₀) := by
+  unfold gap
+  omega
+
+theorem other_categories :
+    (78 - 61 : Int) + (224 - 187) = 54 ∧
+    (66 - 54 : Int) + (252 - 164) = 100 ∧
+    gap 824 749 958 933 > 824 - 749 := by decide
+
 end Cognition.Validation

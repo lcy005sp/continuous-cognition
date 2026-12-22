@@ -79,4 +79,15 @@ theorem effect_intervals :
     scaled omitted - scaled gram < 12 * 86 * scale := by
   decide
 
+-- Difference of two contrasts on a common integer scale.
+theorem contrast_reversal (readerError readerControl shiftError shiftControl : Int)
+    (pos : readerControl < readerError) :
+    (readerError + shiftError < readerControl + shiftControl ↔
+      shiftControl - shiftError > readerError - readerControl ∧
+      0 < readerError - readerControl) := by
+  omega
+
+theorem opposing_windows :
+    (-8474 : Int) + 1199 = -7275 ∧ (-2076 : Int) - 1199 = -3275 := by decide
+
 end Cognition.Detection

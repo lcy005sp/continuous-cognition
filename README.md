@@ -4,7 +4,7 @@
 
 我观察到，思考者可以在没有察觉一处未知的情况下，先行判定它不需要回答。后来使这处未知第一次成为明确问题的联系，可以在本人察觉它以前就已经参与试接。我据此提出一项直接的异议。凡是把首次报告的问题位置当成困难开始发生的位置、把初次报告灵感的时刻当成新联系开始起作用的时刻，研究者都需要另行证明这两种时刻重合。只记录终点的实验无法替这一推断提供根据。
 
-本系列把上述观察及其完整前后关系写成同一个构造。研究者可以检查其中任何一条连接，修改假设，重新推导，也可以提交能将不同解释分开的观测。
+实验中被放在一起比较的两项记录，中间究竟有多少次改变判断的机会？各篇先把原命题放回连续经过，再推导成立、失效或方向反转的条件，最后核对原论文的操作、分母和结果。对既有结果的重析属于事后分析。先写推导、后列数据，不能代替预注册和独立检验。
 
 **从[先导稿《人类思维的连续运转模型》](Articles/Continuity.md)开始阅读。** 它把局部整理、持续取材、试接和重新追问放在同一段经过中。[增补稿 00A](Articles/Formation.md)继续追溯可供调用的整体知识怎样形成。有关小模型的部分对照已有研究，训练效率仍为待检验的猜想。
 
@@ -14,29 +14,33 @@
 
 ## 阅读和验证次序
 
+现行稿共 16 篇。要直接核对一项实验，可读 [07 的魔术解释实验](Articles/Insight.md)与 [07A 的两项眼动研究](Articles/Detection.md)。
+
+第 01 篇对照了两种连接规则。另保留[初版手稿](Articles/Foundation.md)和[初版 Lean](Cognition/Foundation.lean)供追溯。初版不另计入 16 篇。
+
 |顺序|工作论文|对应的 Lean 4 文件|可检查的内容|
 |---|---|---|---|
-|00|[人类思维的连续运转模型](Articles/Continuity.md)|[Continuity](Cognition/Continuity.lean)|占位先于判断、两个新连接分别待判、交错取用及发现问题后仍可受阻|
-|00A|[分散的因果知识怎样形成可反复使用的整体](Articles/Formation.md)|[Formation](Cognition/Formation.lean)|选择与复用、单处贯通的组合效应、延迟泛化猜想和总计算量的条件|
-|00B|[连续思维的稳定点位与交错路径](Articles/Positions.md)|[Positions](Cognition/Positions.lean)|必经次序、从两端反推初步成功数、失去原位置的候选及人工系统的准入条件|
-|00C|[试接位置消失以后，尚未进入主思路的内容会怎样](Articles/LostSite.md)|[LostSite](Cognition/LostSite.lean)|同一知识的不同来路、失去原位置的候选数量及提醒的生效时刻|
-|01|[人类思维的连续运转结构（初版）](Articles/Foundation.md)|[Foundation](Cognition/Foundation.lean)|记忆、简化、接合、校验、外围试接及察觉的关系|
-|02|[已有理论各自解释了什么](Articles/Correspondence.md)|[Correspondence](Cognition/Correspondence.lean)|同一个状态经不同记录方式保留或丢失的区别|
-|03|[流畅感、僵局和灵感的连续性](Articles/Unity.md)|[Unity](Cognition/Unity.lean)|保留占位符、选择容量、先试接后察觉的条件|
-|04|[三级计分不能识别困难定位](Articles/Localization.md)|[Localization](Cognition/Localization.lean)|任意样本量下计分映射丢失的信息|
-|05|[语义错觉的减少不能识别前提校验的成功](Articles/Validation.md)|[Validation](Cognition/Validation.lean)|答题类别合并与舍入误差界|
-|06|[僵局作为单一解释变量的失效](Articles/Impasse.md)|[Impasse](Cognition/Impasse.lean)|混合比例与提示增益的排序|
-|07|[高顿悟感解释的正误取决于哪些筛选](Articles/Insight.md)|[Insight](Cognition/Insight.lean)|从样本内多数反转得到的适用条件|
-|07A|[漏报以后，眼动还能识别校验吗？](Articles/Detection.md)|[Detection](Cognition/Detection.lean)|两种阅读任务的时间窗、同组记录的均值反转及校验次数的条件上界|
-|08|[大模型复查的净得分不能识别校验能力](Articles/Revision.md)|[Revision](Cognition/Revision.lean)|改对数的精确界限及漏掉前提信息的评分|
+|00|[人类思维的连续运转模型](Articles/Continuity.md)|[Continuity](Cognition/Continuity.lean)|先占位再判断、两处新连接重判、同次复用与定位后仍受阻|
+|00A|[分散的因果知识怎样形成可反复使用的整体？](Articles/Formation.md)|[Formation](Cognition/Formation.lean)|单处接通怎样带来成批迁移，哪些组合不应首次获益|
+|00B|[连续思维的稳定点位与交错路径](Articles/Positions.md)|[Positions](Cognition/Positions.lean)|19 种变化的交错路径，为什么端点能确定初步成功次数却不能确定成功率|
+|00C|[试接位置消失以后，尚未进入主思路的内容会怎样？](Articles/LostSite.md)|[LostSite](Cognition/LostSite.lean)|原位置消失与内容消失的区别，两种提醒时序何时给出相反结果|
+|01|[补入一项依据以后，原来的判断还对哪一处有效？](Articles/FoundationReview.md)|[FoundationReview](Cognition/FoundationReview.lean)|同一项插入，旧规则与新规则何时给出相反的通过判断|
+|02|[一项知识怎样从被唤起变成修改思路的依据？](Articles/Correspondence.md)|[Correspondence](Cognition/Correspondence.lean)|八项理论及研究的对应位置，五种记录合并后仍遗漏的初步试接|
+|03|[为什么一条先前很顺的思路会卡住，又会突然接通？](Articles/Unity.md)|[Unity](Cognition/Unity.lean)|首次察觉以前和以后的工作量，突然感、总用时与解答正确性怎样分开|
+|04|[想起了原题，是否已经知道困难出在哪里？](Articles/Localization.md)|[Localization](Cognition/Localization.lean)|三级计分中消失的定位信息，两项比率即使完全相关也无法恢复的区别|
+|05|[错误前提少被接受，校验就更成功了吗？](Articles/Validation.md)|[Validation](Cognition/Validation.lean)|四类作答的收支关系及均数舍入误差，辨认错误与放弃回答的分离|
+|06|[陷入僵局的人，何时最能利用提示？](Articles/Impasse.md)|[Impasse](Cognition/Impasse.lean)|持续与解除两组的混合界限，提示增益和正确率为何次序相反|
+|07|[解答被判错，顿悟时接通的关系也错了吗？](Articles/Insight.md)|[Insight](Cognition/Insight.lean)|初次优势如何保留或逆转，1,778 份解释在各条评分线上的正误分布|
+|07A|[漏报以后，眼动还能识别校验吗？](Articles/Detection.md)|[Detection](Cognition/Detection.lean)|两种阅读任务的时间窗、同组记录的均值反转及复核次数的条件上界|
+|08|[复查以后总分下降，能否判定大模型不会纠错？](Articles/Revision.md)|[Revision](Cognition/Revision.lean)|从总分推导改对数的界限，恢复双向转换数还需哪一个计数|
 
 ## B 类研究方向
 
 |编号|工作论文|对应的 Lean 4 文件|可检查的内容|
 |---|---|---|---|
-|B01|[在高质量回答形成期间引入异系统问题能否改变后续学习能力](Articles/Injection.md)|[Injection](Cognition/Injection.lean)|低质量问题起点、独立生成回答的首次达标、交叉比较与迁移检验|
-|B02|[既有思路无法给出答案时，人工智能怎样扩大可解问题的范围](Articles/Peripheral.md)|[Peripheral](Cognition/Peripheral.lean)|两类问题的转化、有限搜索的保证范围、材料保留期限与外围检索|
-|B03|[基于广域知识激活、显式思维空间与异题反馈的人工智能推理架构](Articles/Workspace.md)|[Workspace](Cognition/Workspace.lean)|异题引入新候选的条件、重复筛选的影响、已放行连接的重审|
+|B01|[在高质量回答形成期间引入另一系统的问题，能否改变后续学习？](Articles/Injection.md)|[Injection](Cognition/Injection.lean)|回答形成的时机、独立拟合与跨系统比较的区别、第三系统的迁移|
+|B02|[既有思路无法给出答案时，人工智能怎样扩大可解问题的范围？](Articles/Peripheral.md)|[Peripheral](Cognition/Peripheral.lean)|无方向线索时有限搜索的限制，跨时保留与局部判别怎样扩大可解范围|
+|B03|[基于广域知识激活、显式思维空间与异题反馈的人工智能推理架构](Articles/Workspace.md)|[Workspace](Cognition/Workspace.lean)|异题如何触发重审，重复施加主问题阈值后哪些变化必然消失|
 
 B01 提出一项待检验的训练干预。先让模型自行回答质量较低的问题，待回答开始达到高质量时，保留原有训练并引入另一套系统的高质量问题。论文区分自发比较与额外奖励比较产生的效果，尚无该方案的训练结果。
 

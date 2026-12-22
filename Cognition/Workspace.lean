@@ -131,4 +131,11 @@ theorem absent_site (judge : Judge) (s : Space) (i : Nat) (gone : s.net i = none
     (ps : List Piece) : review judge s i ps = s := by
   simp [review, prompts, gone]
 
+-- The list identity persists through the actual workspace operation.
+theorem repeated_filter_same_review (judge : Judge) (s : Space) (i : Nat)
+    (a : Activation) (cut : Nat) (main : Idea) (others : List Idea) (xs : List Piece) :
+    review judge s i (candidates a cut [main] (candidates a cut (main :: others) xs)) =
+      review judge s i (candidates a cut [main] xs) := by
+  rw [repeat_main_cut]
+
 end Cognition.Workspace

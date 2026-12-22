@@ -322,4 +322,11 @@ theorem early_report (r : Policy) (s : View) (e : Joint) (rest : List Joint)
   exact ⟨_, Change.answer s (e :: rest) visible (by simp) pass ok, more,
     List.mem_cons_self _ _, visible e (List.mem_cons_self _ _), hidden⟩
 
+-- Only expansions are counted. The readout of an unresolved question
+-- is a separate variable from the number of joints.
+theorem no_empty_expansion {k s t} (h : Expansion k s t)
+    (start : 0 < s.length) : 0 < t.length := by
+  rw [expansion_count h]
+  omega
+
 end Cognition.Continuity

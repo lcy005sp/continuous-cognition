@@ -183,4 +183,16 @@ theorem compute_saving (n extra c saving overhead : Nat) :
     extra * c + overhead < n * saving := by
   rw [Nat.add_mul, Nat.mul_add, Nat.add_assoc, Nat.add_lt_add_iff_left]
 
+-- Negative control. An already connected pair cannot be newly reached.
+theorem old_pair_excluded (g : Graph) (u v a b : Idea) (prior : Reach g a b) :
+    ¬ gained g (add g u v) (a,b) := by
+  intro h
+  exact ((gain_iff g u v a b).mp h).2.2 prior
+
+theorem overhead_blocks_saving (n extra c saving overhead : Nat)
+    (high : n * saving ≤ overhead) :
+    ¬ (n + extra) * c + overhead < n * (c + saving) := by
+  rw [compute_saving]
+  omega
+
 end Cognition.Formation

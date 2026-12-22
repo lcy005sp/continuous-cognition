@@ -36,4 +36,13 @@ theorem effort_is_qualified (e : Effort) :
     (∃ n, 0 < n ∧ e.ordinary n ∧ ¬ e.drawsFocalEffort n) ∧
     (∃ n, 1 < n ∧ e.dense n ∧ e.interferes n) :=
   ⟨e.ordinaryPossible, e.crowdingPossible⟩
+
+-- Even the joint observation of all five readouts omits waiting fits.
+def observed (s : State) :=
+  (retrieval s, focus s, awareness s, validation s, report s)
+
+theorem hidden_fit (s : State) (b : Bid) :
+    observed (cue s b) = observed s ∧ implicitFits (cue s b) ≠ implicitFits s := by
+  exact ⟨rfl, Nat.succ_ne_self _⟩
+
 end Cognition.Views
