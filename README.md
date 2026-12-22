@@ -10,6 +10,8 @@
 
 [增补稿 00B《连续思维的稳定点位与交错路径》](Articles/Positions.md)在一张图中标出哪些来路可以重叠、哪些先后不能倒置，并回查等候候选失去原位置后的去向及 B02 的取入记录。图上的点位是同一段活动中可追踪的关系位置。
 
+[增补稿 00C](Articles/LostSite.md)继续追踪原位置已经消失、内容尚未取入的经过。旧位置上的一次相合、同一知识的其他来路及其此前已经引起的活动各有延续条件。
+
 ## 阅读和验证次序
 
 |顺序|工作论文|对应的 Lean 4 文件|可检查的内容|
@@ -17,6 +19,7 @@
 |00|[人类思维的连续运转模型](Articles/Continuity.md)|[Continuity](Cognition/Continuity.lean)|占位先于判断、两个新连接分别待判、交错取用及发现问题后仍可受阻|
 |00A|[分散的因果知识怎样形成可反复使用的整体](Articles/Formation.md)|[Formation](Cognition/Formation.lean)|选择与复用、单处贯通的组合效应、延迟泛化猜想和总计算量的条件|
 |00B|[连续思维的稳定点位与交错路径](Articles/Positions.md)|[Positions](Cognition/Positions.lean)|必经次序、从两端反推初步成功数、失去原位置的候选及人工系统的准入条件|
+|00C|[试接位置消失以后，尚未进入主思路的内容会怎样](Articles/LostSite.md)|[LostSite](Cognition/LostSite.lean)|同一知识的不同来路、失去原位置的候选数量及提醒的生效时刻|
 |01|[人类思维的连续运转结构（初版）](Articles/Foundation.md)|[Foundation](Cognition/Foundation.lean)|记忆、简化、接合、校验、外围试接及察觉的关系|
 |02|[已有理论各自解释了什么](Articles/Correspondence.md)|[Correspondence](Cognition/Correspondence.lean)|同一个状态经不同记录方式保留或丢失的区别|
 |03|[流畅感、僵局和灵感的连续性](Articles/Unity.md)|[Unity](Cognition/Unity.lean)|保留占位符、选择容量、先试接后察觉的条件|
