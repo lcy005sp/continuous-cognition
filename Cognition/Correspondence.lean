@@ -1,3 +1,4 @@
+import Cognition.Continuity
 import Cognition.Foundation
 
 /- 落辰焉 provided the account. AI selected these measurement views.
@@ -44,5 +45,20 @@ def observed (s : State) :=
 theorem hidden_fit (s : State) (b : Bid) :
     observed (cue s b) = observed s ∧ implicitFits (cue s b) ≠ implicitFits s := by
   exact ⟨rfl, Nat.succ_ne_self _⟩
+
+-- A rejected working piece need not remove the independent memory it
+-- helped to activate. The spread and discard guards are hypotheses.
+open Cognition.Continuity
+theorem spread_before_discard (r : Policy) (s : View) (p : Piece)
+    (rest : List Piece) (m : Memory) (source : p.source ∈ s.active)
+    (link : r.spread s p.source m) (pick : s.working.Perm (p :: rest))
+    (drop : r.check {s with active := m :: s.active} p .drop) :
+    ∃ t, History r s t ∧ t.working = rest ∧ m ∈ t.active ∧
+      t.net = s.net ∧ t.reports = s.reports := by
+  have h : History r s {s with active := m :: s.active} :=
+    .more (.same s) (.spread s p.source m source link)
+  have h' : History r s {s with active := m :: s.active, working := rest} :=
+    .more h (.discard _ p rest pick drop)
+  exact ⟨_, h', rfl, List.mem_cons_self _ _, rfl, rfl⟩
 
 end Cognition.Views

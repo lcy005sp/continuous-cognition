@@ -54,4 +54,16 @@ theorem other_categories :
     (66 - 54 : Int) + (252 - 164) = 100 ∧
     gap 824 749 958 933 > 824 - 749 := by decide
 
+-- Each reuse supplies one subjective unit, with no new independent
+-- evidence. A diagnostic contradiction blocks this route to submission.
+def submit (base repeats threshold : Nat) (counter : Bool) : Prop :=
+  counter = false ∧ threshold ≤ base + repeats
+
+theorem repetition_crossing (base threshold n : Nat) (initial : base < threshold) :
+    ¬ submit base 0 threshold false ∧
+    (submit base n threshold false ↔ threshold - base ≤ n) ∧
+    ¬ submit base n threshold true := by
+  simp [submit]
+  omega
+
 end Cognition.Validation

@@ -349,4 +349,18 @@ theorem fixed_endpoints {r : Policy} {s t : View} {xs ys : List View}
   have hq := fits_from_endpoints q
   omega
 
+-- The prior trial is already in waiting. Resume changes stuck only.
+-- Notice still requires a call in the resumed state and spare capacity.
+def resumedView (s : View) := {s with stuck := false}
+
+theorem notice_after_resume (s : View) (r : Policy) (b : Attempt)
+    (rest : List Attempt) (blocked : s.stuck = true) (done : r.resumed s)
+    (ready : s.waiting.Perm (b :: rest)) (pos : b.site ∈ s.net)
+    (called : r.call (resumedView s) b) (room : s.working.length < r.width) :
+    ∃ t, Path r s [resumedView s,t] t ∧ t.stuck = false ∧
+      t.insights = b :: s.insights ∧ t.net = s.net := by
+  have h : Change r s (resumedView s) := .resume s blocked done
+  have k := Change.notice (r := r) (resumedView s) b rest ready pos called room
+  exact ⟨_, .cons h (.cons k (.nil _)), rfl, rfl, rfl⟩
+
 end Cognition.Positions

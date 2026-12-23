@@ -2,8 +2,8 @@ import Cognition.Continuity
 
 /- 09. 落辰焉提出连续认知原型。AI (OpenAI Codex) wrote the analysis
    and these proofs. Printed aggregates: Loftus & Palmer (1974), Tables 2–3,
-   doi:10.1016/S0022-5371(74)80011-3. Counts below are feasibility witnesses,
-   never recovered observations. Integer intervals include both tie endpoints. -/
+   doi:10.1016/S0022-5371(74)80011-3. The 1974 bin allocations are feasibility
+   witnesses. The later paired table is credited separately. Integer intervals include both tie endpoints. -/
 namespace Cognition.SourceReport
 open Cognition.Continuity
 
@@ -121,5 +121,71 @@ theorem strict_crossing (a b u v : Nat) (small : a < 50)
   rw [Nat.mul_assoc, Nat.mul_assoc, Nat.mul_comm b a] at first
   rw [Nat.mul_assoc, Nat.mul_assoc] at last
   omega
+
+-- In the specification a later organization can be used first. Access to
+-- both records is a hypothesis. No report need intervene between uses.
+theorem reuse_in_reverse_order (s : View) (r : Policy) (o x : Record)
+    (old : o ∈ s.stored) (site : x.origin ∈ s.net) (ok : r.organize s x)
+    (useNew : r.recall (file s x) x)
+    (useOld : r.recall (recallInto (file s x) x) o) :
+    ∃ t, History r s t ∧ o ∈ t.stored ∧ x ∈ t.stored ∧
+      x.reusable ∈ t.pool ∧ o.reusable ∈ t.pool ∧ t.reports = s.reports := by
+  have h : History r s (file s x) := .more (.same s) (.store s x site ok)
+  have h' : History r s (recallInto (file s x) x) :=
+    .more h (.reuse _ x (by simp [file]) useNew)
+  have h'' : History r s (recallInto (recallInto (file s x) x) o) :=
+    .more h' (.reuse _ o (by simp [recallInto, file, old]) useOld)
+  exact ⟨_, h'', by simp [recallInto, file, old]⟩
+
+-- If D has more misinformation per opportunity but less per mention,
+-- D must have strictly more mentions per opportunity. No real division.
+theorem reversal_requires_more_mentions (md mu nd nu sd su : Nat)
+    (overall : mu * nd < md * nu) (within : md * su < mu * sd)
+    (pos : 0 < nd) (mentions : 0 < sd) : su * nd < sd * nu := by
+  have h₁ := Nat.mul_lt_mul_of_pos_right within pos
+  have h₂ := Nat.mul_lt_mul_of_pos_right overall mentions
+  apply Nat.lt_of_mul_lt_mul_left (a := md)
+  simp only [Nat.mul_comm, Nat.mul_assoc, Nat.mul_left_comm] at h₁ h₂ ⊢
+  exact Nat.lt_trans h₁ h₂
+
+-- Derived counts from Shao et al., PLOS Biology (2026), S1 Data, sheet 3,
+-- doi:10.1371/journal.pbio.3003886.s001, CC BY 4.0. Row pairing is external.
+structure Row where
+  original : Nat
+  omitted : Nat
+  silent : Nat
+  foil : Nat
+  mis : Nat
+
+def Row.detail (v : Row) := v.original + v.foil + v.mis
+def Row.mentioned (v : Row) := v.detail + v.omitted
+def Row.total (v : Row) := v.mentioned + v.silent
+
+def orig : Row := ⟨685,36,36,9,38⟩
+def scene : Row := ⟨98,841,238,24,122⟩
+def silent : Row := ⟨105,414,1294,9,114⟩
+def other : Row := ⟨11,9,2,19,6⟩
+def prior : Row := ⟨3,2,2,0,11⟩
+
+theorem paired_counts :
+    orig.total + scene.total + silent.total + other.total + prior.total = 4128 ∧
+    orig.mis + scene.mis + silent.mis + other.mis = 280 ∧
+    280 + prior.mis = 291 ∧ orig.original = 685 ∧
+    scene.total = 1323 ∧ silent.total = 1936 ∧
+    scene.mentioned = 1085 ∧ silent.mentioned = 642 ∧
+    scene.detail = 244 ∧ silent.detail = 228 := by decide
+
+theorem change_of_denominator :
+    scene.mis * silent.total > silent.mis * scene.total ∧
+    scene.mis * silent.mentioned < silent.mis * scene.mentioned ∧
+    scene.detail * silent.mentioned < silent.detail * scene.mentioned ∧
+    2 * scene.mis = scene.detail ∧ 2 * silent.mis = silent.detail := by decide
+
+-- Even the adverse bounds after removing up to two 12-scene events
+-- preserve both strict directions. The equality has no such guarantee.
+theorem deletion_bounds :
+    (scene.mis - 24) * (silent.total - 24) > silent.mis * scene.total ∧
+    scene.mis * silent.mentioned < (silent.mis - 24) * (scene.mentioned - 24) := by
+  decide
 
 end Cognition.SourceReport

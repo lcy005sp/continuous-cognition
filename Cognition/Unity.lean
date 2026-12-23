@@ -92,4 +92,11 @@ theorem equal_duration (a₁ a₂ b₁ b₂ d : Nat)
     a₁ + b₁ = a₂ + b₂ := by
   omega
 
+-- Uniform serial costs only. Saved operations s and q cannot exceed
+-- their respective baselines. r counts distinct operations invalidated.
+theorem slower_now_faster_together (a b s q r : Nat)
+    (ha : s ≤ a) (hb : q ≤ b) :
+    (a < a - s + r ∧ a - s + r + (b - q) < a + b) ↔
+    s < r ∧ r < s + q := by omega
+
 end Cognition.Unity

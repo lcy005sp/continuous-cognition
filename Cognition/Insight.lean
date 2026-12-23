@@ -176,4 +176,21 @@ theorem ceiling_counts :
     38 + 2 = 40 ∧ 1 + 32 = 33 ∧ 40 + 33 = 73 ∧ 40 * 1705 > 614 * 73 := by
   decide
 
+-- One repair leaves the other relation unchanged. The preferred
+-- target reverses with the origin of the error, at any fixed rating.
+inductive Target where
+  | newLink | oldBasis
+
+def repaired (e f : Bool) : Target → Bool
+  | .newLink => true && f
+  | .oldBasis => e && true
+
+theorem repair_crosses (e f : Bool) :
+    (repaired e f .newLink = true ∧ repaired e f .oldBasis = false ↔
+      e = false ∧ f = true) ∧
+    (repaired e f .oldBasis = true ∧ repaired e f .newLink = false ↔
+      e = true ∧ f = false) ∧
+    (repaired e f .newLink ≠ repaired e f .oldBasis ↔ e ≠ f) := by
+  cases e <;> cases f <;> decide
+
 end Cognition.Insight

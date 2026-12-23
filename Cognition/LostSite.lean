@@ -230,4 +230,25 @@ theorem disagreement_iff (fired room present : Prop) :
   · rintro ⟨f, r, np⟩
     exact ⟨⟨f,r⟩, fun h => np h.2.2⟩
 
+-- No fit, notice or cancellation occurs during these two assessments.
+def onlySite (s : View) (j : Joint) := {s with net := [j]}
+
+theorem transient_loss (s : View) (r : Policy) (b : Attempt)
+    (pending : b ∈ s.waiting) (passed : b.site.gap.need = .pass)
+    (recheck : r.judge (onlySite s b.site) b.site .pursue)
+    (allow : r.judge (onlySite s (judged b.site .pursue))
+      (judged b.site .pursue) .pass) :
+    let u := onlySite s b.site
+    let v := onlySite s (judged b.site .pursue)
+    Path r u [v,u] u ∧ linked u b ∧ ¬ linked v b ∧ u.waiting = v.waiting := by
+  have h := Change.assess (r := r) (onlySite s b.site) [] b.site [] .pursue rfl recheck
+  have k := Change.assess (r := r) (onlySite s (judged b.site .pursue)) []
+    (judged b.site .pursue) [] .pass rfl allow
+  have eq : judged (judged b.site .pursue) .pass = b.site := by
+    simp [judged, ← passed]
+  simp only [List.nil_append, eq] at k
+  have gone := (revised_mark b.site .pursue (by simp [passed])).2.2
+  exact ⟨.cons h (.cons k (.nil _)), ⟨pending, List.mem_cons_self _ _⟩,
+    fun a => gone a.2, rfl⟩
+
 end Cognition.LostSite

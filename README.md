@@ -4,7 +4,7 @@
 
 我观察到，思考者可以在没有察觉一处未知的情况下，先行判定它不需要回答。后来使这处未知第一次成为明确问题的联系，可以在本人察觉它以前就已经参与试接。我据此提出一项直接的异议。凡是把首次报告的问题位置当成困难开始发生的位置、把初次报告灵感的时刻当成新联系开始起作用的时刻，研究者都需要另行证明这两种时刻重合。只记录终点的实验无法替这一推断提供根据。
 
-实验中被放在一起比较的两项记录，中间究竟有多少次改变判断的机会？各篇先把原命题放回连续经过，再推导成立、失效或方向反转的条件，最后核对原论文的操作、分母和结果。对既有结果的重析属于事后分析。先写推导、后列数据，不能代替预注册和独立检验。
+**一次判断留下了什么，使下一次判断跟着改变？** 先从已有记忆和当前输入出发，追踪一个条件怎样被省略、继续使用、重新受到追问。再单独改变一项条件，推到两种解释会给出不同结果的时刻。最后回到原始研究，看它是否记录了这次变化。各篇将这种推演与计分、筛选及汇总造成的差异分开。对既有结果的重析属于事后分析。先写推导、后列数据，不能代替预注册和独立检验。
 
 **从[先导稿《人类思维的连续运转模型》](Articles/Continuity.md)开始阅读。** 它把局部整理、持续取材、试接和重新追问放在同一段经过中。[增补稿 00A](Articles/Formation.md)继续追溯可供调用的整体知识怎样形成。有关小模型的部分对照已有研究，训练效率仍为待检验的猜想。
 
@@ -14,26 +14,27 @@
 
 ## 阅读和验证次序
 
-现行稿共 17 篇。要直接核对一项实验，可读 [07 的魔术解释实验](Articles/Insight.md)与 [07A 的两项眼动研究](Articles/Detection.md)。
+现行稿共 18 篇。[10 安东综合征](Articles/Anton.md)从一次错误的视觉归属追到下一次独立判断。[09 目击记忆](Articles/SourceReport.md)对同一场景的两次叙述做配对复算。[07 顿悟](Articles/Insight.md)和 [07A 阅读](Articles/Detection.md)分别追踪错误最终被判定的时刻与最早可能引起重查的位置。
 
-第 01 篇对照了两种连接规则。另保留[初版手稿](Articles/Foundation.md)和[初版 Lean](Cognition/Foundation.lean)供追溯。初版不另计入 17 篇。
+第 01 篇对照了两种连接规则。另保留[初版手稿](Articles/Foundation.md)和[初版 Lean](Cognition/Foundation.lean)供追溯。初版不另计入 18 篇。
 
 |顺序|工作论文|对应的 Lean 4 文件|可检查的内容|
 |---|---|---|---|
 |00|[人类思维的连续运转模型](Articles/Continuity.md)|[Continuity](Cognition/Continuity.lean)|先占位再判断、两处新连接重判、同次复用与定位后仍受阻|
-|00A|[分散的因果知识怎样形成可反复使用的整体？](Articles/Formation.md)|[Formation](Cognition/Formation.lean)|单处接通怎样带来成批迁移，哪些组合不应首次获益|
-|00B|[连续思维的稳定点位与交错路径](Articles/Positions.md)|[Positions](Cognition/Positions.lean)|19 种变化的交错路径，为什么端点能确定初步成功次数却不能确定成功率|
-|00C|[试接位置消失以后，尚未进入主思路的内容会怎样？](Articles/LostSite.md)|[LostSite](Cognition/LostSite.lean)|原位置消失与内容消失的区别，两种提醒时序何时给出相反结果|
-|01|[补入一项依据以后，原来的判断还对哪一处有效？](Articles/FoundationReview.md)|[FoundationReview](Cognition/FoundationReview.lean)|同一项插入，旧规则与新规则何时给出相反的通过判断|
-|02|[一项知识怎样从被唤起变成修改思路的依据？](Articles/Correspondence.md)|[Correspondence](Cognition/Correspondence.lean)|八项理论及研究的对应位置，五种记录合并后仍遗漏的初步试接|
-|03|[为什么一条先前很顺的思路会卡住，又会突然接通？](Articles/Unity.md)|[Unity](Cognition/Unity.lean)|首次察觉以前和以后的工作量，突然感、总用时与解答正确性怎样分开|
-|04|[想起了原题，是否已经知道困难出在哪里？](Articles/Localization.md)|[Localization](Cognition/Localization.lean)|三级计分中消失的定位信息，两项比率即使完全相关也无法恢复的区别|
-|05|[错误前提少被接受，校验就更成功了吗？](Articles/Validation.md)|[Validation](Cognition/Validation.lean)|四类作答的收支关系及均数舍入误差，辨认错误与放弃回答的分离|
-|06|[陷入僵局的人，何时最能利用提示？](Articles/Impasse.md)|[Impasse](Cognition/Impasse.lean)|持续与解除两组的混合界限，提示增益和正确率为何次序相反|
-|07|[解答被判错，顿悟时接通的关系也错了吗？](Articles/Insight.md)|[Insight](Cognition/Insight.lean)|初次优势如何保留或逆转，1,778 份解释在各条评分线上的正误分布|
-|07A|[漏报以后，眼动还能识别校验吗？](Articles/Detection.md)|[Detection](Cognition/Detection.lean)|两种阅读任务的时间窗、同组记录的均值反转及复核次数的条件上界|
+|00A|[同一次知识形成，为什么能让人同时学会一批解法和一批错误？](Articles/Formation.md)|[Formation](Cognition/Formation.lean)|同一联系何时同时带来正确迁移与成批误用，如何单独恢复适用条件|
+|00B|[连续思维的稳定点位与交错路径](Articles/Positions.md)|[Positions](Cognition/Positions.lean)|同一候选能否在恢复推进后才被取入，19 种变化的次序与计数|
+|00C|[原位置消失以后，后来想起的还是原来那次灵感吗？](Articles/LostSite.md)|[LostSite](Cognition/LostSite.lean)|位置改判与恢复、原候选失效后的独立来路、提醒时序|
+|01|[为什么补入了正确的依据，还会使原结论暂时失去支持？](Articles/FoundationReview.md)|[FoundationReview](Cognition/FoundationReview.lean)|替代依据怎样掩盖插入后的两次重判|
+|02|[一项最后被舍弃的知识，怎样改变了答案？](Articles/Correspondence.md)|[Correspondence](Cognition/Correspondence.lean)|八项理论与研究的对应，舍弃一个候选后仍能产生的作用|
+|03|[为什么一次有效的灵感反而会使解题变慢？](Articles/Unity.md)|[Unity](Cognition/Unity.lean)|本题变慢而两题合计变快的条件，标准步数遗漏的返工|
+|04|[越容易想起原题，越难改掉原来的解法吗？](Articles/Localization.md)|[Localization](Cognition/Localization.lean)|题名与关键功能的先后、旧解法的干扰、三级评分遗漏的定位|
+|05|[为什么越认真核对答案，越可能保留错误前提？](Articles/Validation.md)|[Validation](Cognition/Validation.lean)|复查答案与重查前提的差异，撤去奖励后的辨别与拒答|
+|06|[僵局出现以后，提示的有效期由什么决定？](Articles/Impasse.md)|[Impasse](Cognition/Impasse.lean)|恢复旧接法能否恢复迟到提示的作用，僵局分组与提示增益|
+|07|[解答被判错，顿悟时接通的关系也错了吗？](Articles/Insight.md)|[Insight](Cognition/Insight.lean)|新旧依据的选择性修复，1,778 份解释按评分线和题目范围复算|
+|07A|[一句错话读得很顺，究竟是哪一处关系通过了检查？](Articles/Detection.md)|[Detection](Cognition/Detection.lean)|后文引发的定向重查，眼动时间窗、接受组筛选和均值反转|
 |08|[复查以后总分下降，能否判定大模型不会纠错？](Articles/Revision.md)|[Revision](Cognition/Revision.lean)|从总分推导改对数的界限，恢复双向转换数还需哪一个计数|
-|09|[从估计车速到声称看见碎玻璃，措辞改变了哪一项判断？](Articles/SourceReport.md)|[SourceReport](Cognition/SourceReport.lean)|事故后果与目击来源的分离、碎玻璃误报的跨档倒置、两张原表能否由同一批人数给出|
+|09|[一次提问怎样进入下一次回忆？从碎玻璃误报到同一场景的两次叙述](Articles/SourceReport.md)|[SourceReport](Cognition/SourceReport.lean)|混合记忆的形成与复用、碎玻璃原表核查、4,128 对自由回忆记录|
+|10|[已经承认看错了，为什么仍然确信自己看得见？](Articles/Anton.md)|[Anton](Cognition/Anton.lean)|局部改错与病识恢复，视觉来源、下一次能力预估及病例对照|
 
 ## B 类研究方向
 
@@ -73,10 +74,10 @@ B03 把知识激活、候选试接和显式结构修改放在同一个连续过�
 
 ## 来源与研究责任
 
-落辰焉提供第一人称观察、运转次序、对主精力的更正、B01 的训练构想以及 B02 和 B03 的推理架构构想。开篇立场由 AI 依据该观察转述。其余文献检索、整合、批评、推演、计算、写作、Lean 实现与检查均由 AI（OpenAI Codex）完成。未公开原始口述或个人资料。既有实验及档案归各篇链接所列研究者。本系列是未经同行评议的工作稿，未开展新的人体实验、模型训练或代替受试者的模拟。第三方衍生计数按相应原许可标注。
+落辰焉提供第一人称观察、运转次序、对主精力的更正、第 09 篇的混合记忆与原始材料保留假说、第 10 篇关于视觉损伤与病识的构想、B01 的训练构想以及 B02 和 B03 的推理架构构想。开篇立场由 AI 依据该观察转述。其余文献检索、整合、批评、推演、计算、写作、Lean 实现与检查均由 AI（OpenAI Codex）完成。未公开原始口述或个人资料。既有实验及档案归各篇链接所列研究者。本系列是未经同行评议的工作稿，未开展新的人体实验、模型训练或代替受试者的模拟。第三方衍生计数按相应原许可标注。
 
 ## Continuous cognition
 
-落辰焉 supplied a continuous first-person account. AI carried out all subsequent analysis, writing, and formalization. Each Chinese paper is paired with a Lean module. The core specification separates activation, local compatibility, permission to proceed, reportable insight, and recognition of a missing premise. The proofs concern implications of explicit assumptions and published scoring rules. They do not establish the psychological truth of the specification.
+落辰焉 supplied a continuous first-person account. 落辰焉 also proposed the memory and visual-awareness hypotheses. AI carried out the literature review, further deductions, writing, and formalization. Each Chinese paper is paired with a Lean module. The core specification separates activation, local compatibility, permission to proceed, reportable insight, and recognition of a missing premise. The proofs concern implications of explicit assumptions and published scoring rules. They do not establish the psychological truth of the specification.
 
 For replication or criticism, identify the relation in the core, the exact observation available in a published task, and the finding that separates this account from its nearest alternative.

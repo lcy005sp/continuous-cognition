@@ -90,4 +90,17 @@ theorem contrast_reversal (readerError readerControl shiftError shiftControl : I
 theorem opposing_windows :
     (-8474 : Int) + 1199 = -7275 ∧ (-2076 : Int) - 1199 = -3275 := by decide
 
+-- Repeated deterministic operations on the same retained meaning
+-- cannot recover a distinction erased by that representation.
+def reread {α : Type} (f : α → α) : Nat → α → α
+  | 0, x => x
+  | n+1, x => reread f n (f x)
+
+theorem no_recovery_from_gist {α : Type} (f : α → α) (n : Nat)
+    (judge : α → Bool) {x y : α} (same : x = y) :
+    ¬ (judge (reread f n x) = true ∧ judge (reread f n y) = false) := by
+  subst y
+  intro h
+  exact Bool.noConfusion (h.1.symm.trans h.2)
+
 end Cognition.Detection

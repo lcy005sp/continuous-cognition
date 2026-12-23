@@ -30,4 +30,12 @@ theorem both_checked (a : Idea) (x y : Piece) :
     usable [judged (fresh a x.content) .pass, judged (fresh x.content y.content) .pass] := by
   simp [usable, judged]
 
+-- A second route can conceal the revised path's pending right joint.
+theorem alternate_support (a c b : Idea) (other : List Joint) :
+    let left := judged (fresh a c) .pass
+    let right := fresh c b
+    ((usable [left, right] ∨ usable other) ↔ usable other) ∧
+      usable [left, judged right .pass] := by
+  simp [usable, judged, fresh]
+
 end Cognition.FoundationReview

@@ -1,3 +1,4 @@
+import Cognition.Continuity
 import Cognition.Unity
 
 /- 原型与构想由落辰焉提出，形式化由 AI 完成。
@@ -30,5 +31,18 @@ theorem no_reversal (a b n m c d : Nat)
     (a+b)*d ≤ c*(n+m) := by
   rw [Nat.add_mul, Nat.mul_add]
   exact Nat.add_le_add left right
+
+open Cognition.Continuity
+
+-- Availability of one route, conditional on a usable cue. Duplicates
+-- would invalidate the last-site hypothesis.
+def opportunity (j : Joint) (xs : List Joint) (cue : Prop) := j ∈ xs ∧ cue
+
+theorem restored_route (j : Joint) (l t : List Joint) (cue : Prop)
+    (last : j ∉ l ++ t) :
+    ¬ opportunity j (l ++ t) cue ∧
+    (opportunity j (l ++ j :: t) cue ↔ cue) ∧
+    (opportunity j (j :: (l ++ t)) cue ↔ cue) := by
+  simp [opportunity, last]
 
 end Cognition.Impasse

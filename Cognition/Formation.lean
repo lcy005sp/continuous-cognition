@@ -195,4 +195,18 @@ theorem overhead_blocks_saving (n extra c saving overhead : Nat)
   rw [compute_saving]
   omega
 
+-- Reach is computed in the learner's graph. The external criterion
+-- may reject an otherwise reachable pair.
+theorem mixed_gain (g : Graph) (valid : Graph) (u v a b c d : Idea)
+    (inA : Reach g a u) (outB : Reach g v b) (beforeAB : ¬ Reach g a b)
+    (inC : Reach g c u) (outD : Reach g v d) (beforeCD : ¬ Reach g c d)
+    (ok : valid a b) (bad : ¬ valid c d) :
+    gained g (add g u v) (a,b) ∧ gained g (add g u v) (c,d) ∧
+      (a,b) ≠ (c,d) := by
+  refine ⟨(gain_iff _ _ _ _ _).mpr ⟨inA,outB,beforeAB⟩,
+    (gain_iff _ _ _ _ _).mpr ⟨inC,outD,beforeCD⟩, ?_⟩
+  rintro h
+  cases h
+  exact bad ok
+
 end Cognition.Formation

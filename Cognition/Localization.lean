@@ -50,4 +50,20 @@ theorem parallel_counts (u a b i j : Nat) (hi : i ≤ u) (hj : j ≤ u) :
   change u + a + b = u + b + a
   omega
 
+-- Under a one-place, first-retained summary rule both orders contain the
+-- title. A later review can recover the condition in either order.
+inductive Cue where
+  | title | condition
+  deriving DecidableEq
+
+def exposes (oldAdequate review : Bool) (first second : Cue) :=
+  oldAdequate || decide (first = .condition) ||
+    (review && decide (second = .condition))
+
+theorem cue_order (adequate review : Bool) :
+    (Cue.title ∈ [Cue.title, .condition] ∧ Cue.title ∈ [Cue.condition, .title]) ∧
+    (exposes adequate review .title .condition ≠
+      exposes adequate review .condition .title ↔ adequate = false ∧ review = false) := by
+  cases adequate <;> cases review <;> decide
+
 end Cognition.Localization
