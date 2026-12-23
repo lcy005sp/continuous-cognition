@@ -2,7 +2,7 @@
 
 **落辰焉**
 
-我观察到，思考者可以在没有察觉一处未知的情况下，先行判定它不需要回答。后来使这处未知第一次成为明确问题的联系，可以在本人察觉它以前就已经参与试接。我据此提出一项直接的异议。凡是把首次报告的问题位置当成困难开始发生的位置、把初次报告灵感的时刻当成新联系开始起作用的时刻，研究者都需要另行证明这两种时刻重合。只记录终点的实验无法替这一推断提供根据。
+我们提出一种连续认知结构。每一处思维连接在形成时即带有一个表示“暂时未知”的占位符。系统可以在主体尚未察觉这一未知时，判定当前推理无需展开它。由此获准使用的关系可以在同一次思考中成为新的记忆，改变后续取材。后来使该处未知第一次成为明确问题的联系，也可能在主体察觉它以前就已参与试接。由此，首次报告困难的位置和首次报告灵感的时刻，都不足以单独确定相应的认知活动从何处、何时开始。
 
 **一次判断留下了什么，使下一次判断跟着改变？** 先从已有记忆和当前输入出发，追踪一个条件怎样被省略、继续使用、重新受到追问。再单独改变一项条件，推到两种解释会给出不同结果的时刻。最后回到原始研究，看它是否记录了这次变化。各篇将这种推演与计分、筛选及汇总造成的差异分开。对既有结果的重析属于事后分析。先写推导、后列数据，不能代替预注册和独立检验。
 
@@ -74,10 +74,10 @@ B03 把知识激活、候选试接和显式结构修改放在同一个连续过�
 
 ## 来源与研究责任
 
-落辰焉提供第一人称观察、运转次序、对主精力的更正、第 09 篇的混合记忆与原始材料保留假说、第 10 篇关于视觉损伤与病识的构想、B01 的训练构想以及 B02 和 B03 的推理架构构想。开篇立场由 AI 依据该观察转述。其余文献检索、整合、批评、推演、计算、写作、Lean 实现与检查均由 AI（OpenAI Codex）完成。未公开原始口述或个人资料。既有实验及档案归各篇链接所列研究者。本系列是未经同行评议的工作稿，未开展新的人体实验、模型训练或代替受试者的模拟。第三方衍生计数按相应原许可标注。
+落辰焉提出连续认知结构、局部校验与注意负荷的关系、第 09 篇的混合记忆与原始材料保留假说、第 10 篇关于视觉损伤与病识的构想、B01 的训练构想以及 B02 和 B03 的推理架构构想。其余文献检索、整合、批评、推演、计算、写作、Lean 实现与检查均由 AI（OpenAI Codex）完成。既有实验及档案归各篇链接所列研究者。本系列是未经同行评议的工作稿，未开展新的人体实验、模型训练或代替受试者的模拟。第三方衍生计数按相应原许可标注。
 
 ## Continuous cognition
 
-落辰焉 supplied a continuous first-person account. 落辰焉 also proposed the memory and visual-awareness hypotheses. AI carried out the literature review, further deductions, writing, and formalization. Each Chinese paper is paired with a Lean module. The core specification separates activation, local compatibility, permission to proceed, reportable insight, and recognition of a missing premise. The proofs concern implications of explicit assumptions and published scoring rules. They do not establish the psychological truth of the specification.
+落辰焉 proposed the continuous cognition model and the memory and visual-awareness hypotheses. AI carried out the literature review, further deductions, writing, and formalization. Each Chinese paper is paired with a Lean module. The core specification separates activation, local compatibility, permission to proceed, reportable insight, and recognition of a missing premise. The proofs concern implications of explicit assumptions and published scoring rules. They do not establish the psychological truth of the specification.
 
 For replication or criticism, identify the relation in the core, the exact observation available in a published task, and the finding that separates this account from its nearest alternative.
