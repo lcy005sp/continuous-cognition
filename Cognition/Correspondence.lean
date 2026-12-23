@@ -1,7 +1,7 @@
 import Cognition.Continuity
 import Cognition.Foundation
 
-/- 落辰焉 provided the account. AI selected these measurement views.
+/- Continuous cognition model by 落辰焉. AI selected these measurement views.
    They are partial observations of the same state, not implementations of
    the cited theories. -/
 namespace Cognition.Views

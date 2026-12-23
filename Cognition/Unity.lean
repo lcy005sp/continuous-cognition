@@ -1,6 +1,6 @@
 import Cognition.Correspondence
 
-/- AI derivations conditional on 落辰焉's process description. -/
+/- AI derivations conditional on the continuous cognition model by 落辰焉. -/
 namespace Cognition.Unity
 open Cognition
 

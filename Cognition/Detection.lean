@@ -1,6 +1,6 @@
 import Cognition.Continuity
 
-/- Original observation by 落辰焉. Analysis and formalization by AI.
+/- Continuous cognition model by 落辰焉. Analysis and formalization by AI.
    Staub, McMurray & Wickett (2024), OSF skw52. Only aggregate inputs.
    These computations do not verify extraction or infer a latent process. -/
 namespace Cognition.Detection

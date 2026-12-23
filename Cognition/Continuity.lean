@@ -1,6 +1,6 @@
 import Cognition.Foundation
 
-/- 落辰焉 supplied the first-person account. AI formalized it.
+/- Continuous cognition model by 落辰焉. Formalization by AI.
    A record is a cut through one ongoing activity. The list of connections
    enumerates a finite fragment, not a temporal order or an anatomical map.
    Auxiliary identifiers, resource bounds, and readout rules are conventions. -/

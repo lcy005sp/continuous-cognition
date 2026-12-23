@@ -1,6 +1,6 @@
 import Std
 
-/- 落辰焉 supplied the first-person account. AI wrote this relational
+/- Continuous cognition model by 落辰焉. AI wrote this relational
    specification. No data fitting, neural substrate or default retrieval law.
    One Step is an observable distinction in a history, not a clock tick.
    A single evolving line is shared across ordinary and incidental attempts. -/
@@ -90,7 +90,7 @@ structure State where
 
 def beginWith (p : Idea) : State := { problem := p }
 
--- Parameters stand for relations left unspecified by the observation.
+-- Parameters stand for relations left unspecified by the model.
 -- No axiom makes a judgment accurate. No distribution on the choices is assumed.
 structure Rules where
   first : Idea → Memory → Prop
